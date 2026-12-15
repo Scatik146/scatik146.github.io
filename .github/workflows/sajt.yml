@@ -1,0 +1,36 @@
+name: Копия страницы для SourceCraft
+
+# GitHub Pages показывает страницу прямо из main (index.html в корне).
+# Эта сборка только кладёт копию со ссылками SourceCraft в ветку sajt.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # ветка sajt
+
+concurrency:
+  group: sajt
+  cancel-in-progress: false
+
+jobs:
+  sajt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Сборка страницы
+        run: ./scripts/sobrat.sh
+      - name: Общий скрипт ссылок SourceCraft (ii-komanda)
+        uses: actions/checkout@v4
+        with:
+          repository: Scatik146/ii-komanda
+          path: .ii-komanda
+          sparse-checkout: tools
+      - name: Копия для SourceCraft — ссылки → SourceCraft, замок против утечек
+        run: node .ii-komanda/tools/sajt-sc.mjs _site _site-sc
+      - name: Копия — в ветку sajt (без перезаписи истории)
+        run: ./scripts/vetka-sajta.sh

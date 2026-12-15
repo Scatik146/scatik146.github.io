@@ -1,0 +1,5 @@
+# SourceCraft Sites: та же страница, наши ссылки ведут на SourceCraft (ii-komanda tools/sajt-sc.mjs).
+# Готовую копию кладёт в ветку sajt сборка (.github/workflows/sajt.yml → scripts/vetka-sajta.sh).
+# Корень scatik146.sourcecraft.site отдаёт только репозиторий с именем организации (scatik146) — см. README.
+site:
+  ref: sajt
