@@ -33,4 +33,4 @@ jobs:
       - name: Копия для SourceCraft — ссылки → SourceCraft, замок против утечек
         run: node .ii-komanda/tools/sajt-sc.mjs _site _site-sc
       - name: Копия — в ветку sajt (без перезаписи истории)
-        run: ./scripts/vetka-sajta.sh
+        run: bash .ii-komanda/tools/vetka-sajta.sh
